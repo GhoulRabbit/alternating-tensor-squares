@@ -1,0 +1,824 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Tensor squares of alternating groups and split staircase representations},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Tensor squares of alternating groups\\and split staircase representations\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove Slonim's Conjecture~9.1 on the restriction of a staircase
+representation to the alternating group. For every staircase with
+at least three rows, each of the two squares and the mixed product
+of the two irreducible summands contains every nontrivial irreducible.
+Equivalently, the character lower bound of Pak and Panova for a
+staircase square is strict at every label except the row and the
+column. We separate the two eigenspaces of a sign intertwiner by
+bounding the intersection of two Young diagrams after a row cut.
+In every sufficiently large degree $n$ we also construct
+$\exp(\Omega(\sqrt n))$ inequivalent irreducibles of $A_n$
+whose symmetric squares contain every irreducible and whose
+exterior squares miss precisely three.
+
+\section{Staircase products on the alternating group}
+
+Heide, Saxl, Tiep and Zalesski \cite[Remark~1.3(3)]{HSTZ}
+proposed that for each $n\ge5$ some irreducible character of $A_n$
+has a square containing every irreducible character of $A_n$.
+They reported a verification by Eamonn O'Brien through degree~17.
+The existence statement in every degree $n\ge5$ was subsequently
+proved in the Lean development of chlee-0 \cite{Lee}. In degrees
+$n\ge16$ its witnesses are restrictions of non-self-conjugate
+Specht modules.
+
+In triangular degree $N_m=\binom{m+1}{2}$ the staircase
+$\rho_m=(m,m-1,\ldots,1)$ gives two natural candidates.
+The corresponding complex Specht module $S^{\rho_m}$ of $S_{N_m}$
+splits on restriction to $A_{N_m}$ into two inequivalent
+irreducibles $U^+$ and $U^-$. Slonim
+\cite[\S9.2, p.~10]{Slonim} reported computations for $3\le m\le10$
+and conjectured the following simultaneous assertion.
+
+\begin{theorem}[Slonim's Conjecture~9.1]\label{main}
+For every $m\ge3$, each of
+\[
+ (U^+)^{\otimes2},\qquad U^+\otimes U^-,\qquad (U^-)^{\otimes2}
+\]
+contains every nontrivial irreducible representation of $A_{N_m}$.
+\end{theorem}
+
+The trivial representation occurs in the mixed product alone when
+$m\equiv2\pmod4$ and in the two squares alone otherwise.
+Thus for $m\not\equiv2\pmod4$ the two summands are both witnesses
+for the property of Heide, Saxl, Tiep and Zalesski.
+
+The tensor square theorem of OpenAI \cite{OA}, in the tabloid
+form of Slonim \cite{Slonim}, gives all irreducibles in the union
+of the three supports. Passing from their union to their intersection
+requires information about multiplicities. Write $\chi^\lambda$
+for the character of $S^\lambda$ and $g(\alpha,\beta,\lambda)$
+for the multiplicity of $S^\lambda$ in $S^\alpha\otimes S^\beta$.
+For a self-conjugate
+partition $\mu$, Pak and Panova \cite[Theorem~1.1]{PP} bounded
+$g(\mu,\mu,\lambda)$ below by $|\chi^\lambda(\widehat\mu)|$,
+where $\widehat\mu$ is the cycle type of the principal hooks of $\mu$.
+We obtain the exact equality cases for staircases.
+
+\begin{theorem}\label{strict}
+For $m\ge3$ and $\lambda\vdash N_m$ one has
+\[
+ g(\rho_m,\rho_m,\lambda)>|\chi^\lambda(\widehat{\rho_m})|
+ \qquad\text{unless }\lambda=(N_m)\text{ or }(1^{N_m}).
+\]
+In each exception both sides equal one.
+\end{theorem}
+
+The key is to cut the staircase after $s$ rows and retain a prescribed
+pair of labels $\nu,\eta$ on the two parts. For a cut at or just beyond the midpoint,
+a single box of $\eta$ outside $\nu$ will force the two required
+eigenvalues. To find such a box, let $d$ be the side of the largest
+square in $\lambda$. The first $d$ rows and the first $d$ columns
+together cover the diagram and meet in $d^2$ boxes. After transposing
+if necessary, the first $d$ rows contain at least $(N_m+d^2)/2$
+boxes. We try to use them for $\nu$, leaving more than $d$ rows
+for $\eta$. When these rows are too short for the middle cut, we
+cut earlier and use a quantitative bound on $|\nu\cap\eta|$.
+
+\subsection*{Universal symmetric squares in every large degree}
+The same choice of orientation also applies far from triangular
+degrees. Here we ask for many inequivalent witnesses, and prescribe
+the support of each half of their tensor square.
+For $\lambda\vdash n$ write $[\lambda]_A=S^\lambda|_{A_n}$.
+
+\begin{theorem}\label{manymain}
+For $n\ge5$, let $D_n$ be the number of isomorphism classes of irreducible
+complex $A_n$-modules $Z$ such that $\operatorname{Sym}^2 Z$
+contains every irreducible and $\bigwedge^2 Z$ misses exactly
+\[
+ [(n)]_A,\qquad [(n-1,1)]_A,\qquad [(n-2,2)]_A.
+\]
+Then $\log D_n=\Theta(\sqrt n)$ as $n\to\infty$.
+\end{theorem}
+
+Section~\ref{sec:many} constructs the modules by shifting pairs
+of consecutive rows. The bottom staircase supplies both eigenvalues
+of the tensor flip by the cyclic result of \cite{Nie}. This use of
+the flip differs from the sign intertwiner needed for Slonim's
+conjecture. We relate the two operators on a smaller subspace
+in Section~\ref{sec:cut}.
+
+\section{The sign intertwiner and the three products}
+\label{sec:sign}
+
+Throughout, $m\ge3$, $N=N_m$,
+$\rho_m=(m,m-1,\ldots,1)$ and $V=S^{\rho_m}$.
+Choose a unitary involution $J$ on
+$V$ satisfying
+\[
+ Jx=\operatorname{sgn}(x)xJ\qquad(x\in S_N).
+\]
+Indeed $\rho_m$ is self-conjugate, so a unitary sign intertwiner
+exists, and its square is scalar by Schur's lemma. Multiplication
+by a phase makes its square the identity. The two eigenspaces $U^\pm$
+of $J$ are the two inequivalent irreducibles in $V|_{A_N}$.
+Put $K=J\otimes J$. This involution commutes with the diagonal
+$S_N$-action. Write $a_\lambda,b_\lambda$ for the multiplicities
+of $S^\lambda$ in its positive and negative eigenspaces, respectively.
+Both multiplicities are unchanged by transposing $\lambda$, since
+$J\otimes1$ intertwines with the sign twist and commutes with $K$.
+
+Let $H$ be the cycle type formed by the principal hook lengths
+of $\rho_m$, namely the positive terms $2m-1,2m-5,\ldots$.
+They are distinct and odd. Put
+\[
+ z_H=\prod_{j}H_j,\qquad
+ \varepsilon=(-1)^{(N-\lceil m/2\rceil)/2}.
+\]
+
+\begin{lemma}\label{signcriterion}
+For every $\lambda\vdash N$,
+\begin{equation}\label{splittrace}
+ a_\lambda+b_\lambda=g(\rho_m,\rho_m,\lambda),\qquad
+ a_\lambda-b_\lambda=\varepsilon\chi^\lambda(H).
+\end{equation}
+Every constituent of $S^\lambda|_{A_N}$ occurs in all three products
+$(U^+)^{\otimes2},U^+\otimes U^-,(U^-)^{\otimes2}$ if and only if
+\begin{equation}\label{strictPP}
+ g(\rho_m,\rho_m,\lambda)>|\chi^\lambda(H)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\Delta=\chi_{U^+}-\chi_{U^-}$. By the split character formula
+\cite[Lemma~4.13 and \S9]{PPV}, $\chi^{\rho_m}(H)=\varepsilon$,
+and $\Delta$ vanishes off the two $A_N$-classes of type $H$.
+Its values on these two classes are opposite square roots of
+$\varepsilon z_H$. For odd $x$, the operator $x$ exchanges the
+eigenspaces of $J$, so $\operatorname{tr}(Jx)=0$. For even $x$,
+the trace equals $\Delta(x)$. Consequently
+\[
+ \operatorname{tr}\bigl(K(x\otimes x)\bigr)
+   =\operatorname{tr}(Jx)^2
+   =\varepsilon z_H\,\mathbf 1_{\{\mathrm{type}(x)=H\}}.
+\]
+The class in $S_N$ has size $N!/z_H$. Taking its character
+inner product with $\chi^\lambda$ gives the second identity
+of \eqref{splittrace}, and the first follows by direct sum.
+
+On restriction to $A_N$, the positive eigenspace of $K$ is
+$(U^+)^{\otimes2}\oplus(U^-)^{\otimes2}$ and the negative eigenspace
+is two copies of $U^+\otimes U^-$. The difference of the two square
+characters is
+\[
+ \chi_{U^+}^2-\chi_{U^-}^2
+   =\bigl(\chi^{\rho_m}|_{A_N}\bigr)\Delta
+   =\varepsilon\Delta .
+\]
+Thus the multiplicities of each indicated constituent are as follows,
+using $a=a_\lambda$, $b=b_\lambda$.
+\[
+\begin{array}{c|ccc}
+ & (U^+)^{\otimes2}&U^+\otimes U^-&(U^-)^{\otimes2}\\ \hline
+ \lambda\ne\lambda',\ S^\lambda|_{A_N}&a&b&a\\
+ \lambda=\lambda'\ne\rho_m,\ \text{either summand}&a/2&b/2&a/2\\
+ \lambda=\rho_m,\ U^\sigma &(a+\sigma\varepsilon)/2&b/2&
+   (a-\sigma\varepsilon)/2
+\end{array}
+\]
+In the last row $\sigma=\pm1$. For the first row the two transposed
+labels restrict to the same irreducible and supply $2a$ and $2b$ in
+the two eigenspaces. For each split label only that label contributes
+to either summand \cite[\S9]{PPV}. In the last row $a-b=1$,
+so $a,b>0$ implies $a\ge2$. Hence the desired simultaneous
+occurrence is equivalent in every row to $a,b>0$, or
+\eqref{strictPP}.
+\end{proof}
+
+For the row and the column we have $g=1$ by self-duality and
+self-conjugacy, and $\chi^\lambda(H)=1$ since the cycles are odd.
+The first row of the table locates the trivial $A_N$-module,
+because $\varepsilon=-1$ exactly when $m\equiv2\pmod4$.
+Every irreducible of $A_N$ occurs in a restriction from $S_N$,
+and only the row and column restrict to the trivial representation.
+Thus Theorems~\ref{main} and~\ref{strict} are equivalent.
+
+We recall the cyclic module used below. Fill a tableau $p$ of
+shape $\rho_m$ by consecutive integers from the bottom row up,
+increasing from left to right in each row, and let $q$ reverse
+each row. For a tableau $t$, let $\{t\}$ be its row tabloid,
+$C_t$ its column group, and
+$e_t=\sum_{x\in C_t}\operatorname{sgn}(x)x\{t\}$ its polytabloid.
+Put $W_m=\mathbb C[S_N](e_p\otimes e_q)$. We use the same notation
+for the smaller staircases, including $m=1,2$.
+By \cite[Main Lemma~1.2]{Slonim}, $W_m$ contains every $S^\lambda$.
+In particular \eqref{strictPP} holds whenever $\chi^\lambda(H)=0$.
+
+For the staircase label itself, $g(\rho_m,\rho_m,\rho_m)\ge3$.
+Indeed the two-row cut for $W_3$ in
+\cite[Lemmas~4.2, 4.3 and (4.1)]{Slonim} has bottom label $(1)$.
+Each of $(3,2),(3,1,1),(2,2,1)$ occurs on top and yields $\rho_3$
+by Pieri's rule. The single-row cut propagates these three copies
+at every subsequent level, since $\rho_j/\rho_{j-1}$ is a
+horizontal strip of size $j$. This proves \eqref{strictPP}
+also for $\lambda=\rho_m$.
+
+\section{Row cuts and the tableau criterion}\label{sec:cut}
+
+We pad partitions with zeros. For $1\le s<m$ write
+\[
+ A=A_s=s(2m-s+1)/2,\qquad R=N_{m-s},\qquad
+ \beta=\beta_{m,s}=(m,m-1,\ldots,m-s+1).
+\]
+Write $\alpha\cap\gamma$ for the intersection of two Young diagrams
+and $c^\lambda_{\nu,\eta}$ for a Littlewood--Richardson coefficient.
+Let $Y_{m,s}$ be the cyclic module generated by the tensor product of
+the polytabloids obtained by restricting $p,q$ to the first $s$ rows,
+as in \cite[(3.6)]{Slonim}.
+
+\begin{lemma}\label{splitcut}
+Fix $\lambda\vdash N$ and $\nu\vdash A$. Suppose $S^\nu$ occurs in $Y_{m,s}$, $\eta\vdash R$ and
+$c^\lambda_{\nu,\eta}>0$. If
+\[
+ |\nu\cap\eta|<A-|\beta\cap\beta'|
+ =\begin{cases} A-s^2 & 2s\le m,\\ R&2s\ge m,\end{cases}
+\]
+then $S^\lambda$ occurs in both eigenspaces of $K$. For $2s\ge m$
+the condition is simply $\eta\not\subseteq\nu$.
+\end{lemma}
+\begin{proof}
+Let $M^{\rho_m}$ have the row tabloids as an orthonormal basis.
+Denote by $Q$ the projection retaining those basis pairs whose sets
+of entries in the top $s$ rows coincide. Let $P$ be orthogonal projection
+from $M^{\rho_m}\otimes M^{\rho_m}$ onto $V\otimes V$.
+By \cite[Lemmas~1.2 and 4.2, \S6]{Slonim}, the equal-set projection
+$Q$ takes $W_m$ onto a space containing
+\[
+ D=\bigoplus_{|I|=A}D_I\cong
+ \operatorname{Ind}_{S_A\times S_R}^{S_N}(S^\nu\boxtimes S^\eta).
+\]
+Here $D_I$ uses the common set $I$ of entries on the first $s$ rows,
+and is of type $S^\nu\boxtimes S^\eta$ on $S_I\times S_{I^c}$.
+More precisely, unstacking each tabloid into its top and bottom
+rows identifies this part of $Q(W_m)$ with
+$Y_{m,s}\boxtimes W_{m-s}$. We choose one copy of
+$S^\nu\boxtimes S^\eta$ there and transport it to all other sets
+by the action of $S_N$.
+The map $P|_D$ is injective. Indeed $Q$ is an orthogonal projection
+and $D\subseteq Q(W_m)$, so a vector of $D$ orthogonal to $V\otimes V$
+is orthogonal to $Q(W_m)$ and thus zero. This argument permits us to
+project onto the entire tensor square, without requiring $K$ to
+preserve $W_m$.
+
+Before projection each of the two factors supporting $D_I$
+lies in the $S^\beta$-isotypic space under $S_I$, by the realization
+of the top factors inside $S^\beta\otimes S^\beta$.
+This remains true for $P D_I$, since $P$ is the product of the two
+equivariant single-factor projections. For another
+set $B$ of size $A$, both factors supporting $K P D_B$ are of
+type $S^{\beta'}$ on $S_B$. Consequently a nonzero pairing between
+$P D_I$ and $K P D_B$ requires $|I\cap B|\le|\beta\cap\beta'|$,
+by branching in the first tensor factor. For $2s\le m$ the
+intersection of the two diagrams is an $s$ by $s$ square. For
+$2s\ge m$ its complement in $\rho_m$ consists of the disjoint
+bottom and right tails, each of size $R$.
+
+Now use the diagonal action on $I\setminus B$. On the left the
+possible types are contained in $\nu$, on the right in $\eta$,
+because $K$ commutes with the diagonal action. Their sizes are at least
+$A-|\beta\cap\beta'|$, contradicting the hypothesis. Thus
+$P D\perp K P D$. Both $1+K$ and $1-K$ are injective on $P D$,
+which contains $S^\lambda$ by the Littlewood--Richardson rule.
+\end{proof}
+
+\begin{lemma}\label{multicut}
+For $\nu\vdash A_s$, put $u=\lfloor s/2\rfloor$, $d=m-s+1$ and $A_0=0$. A sufficient
+condition for $S^\nu$ to occur in $Y_{m,s}$ is
+\[
+ \sum_{r\le4j}\nu_r\ge A_{2j}\qquad(0\le j\le u)
+\]
+together, when $s$ is odd, with
+\[
+ \sum_{r\le4j+1}\nu_r\ge A_{2j}+d\qquad(0\le j\le u).
+\]
+\end{lemma}
+\begin{proof}
+Cut the top $s$ rows into consecutive pairs, leaving a final single
+row when necessary. Slonim's equal-set argument works unchanged
+on a truncated staircase. Indeed, on the current segment the row
+index plus the two column indices is constant. If a term in the
+polytabloid expansion survives the cut, the common set replacing
+the top pair has the same sums of both column indices, hence the same
+sum of row indices. That sum is minimal uniquely on the original
+top pair. The surviving column permutations therefore split over
+the two segments, and translates with distinct common sets have
+disjoint supports. Iteration gives an induced quotient with a
+factor for each pair and, if present, a trivial factor of size $d$.
+For $1\le j\le u$, pair $j$ has size $b_j=2m-4j+3$ and first
+row $m-2j+2\ge m-s+2\ge3$. After relabeling, its cyclic module
+therefore contains all shapes of size $b_j$ with at most four rows
+\cite[Lemma~4.3 and (4.1)]{Slonim}.
+
+Split each $b_j$ as evenly as possible into four nonnegative
+integers. Let $\gamma$ be the decreasing rearrangement of all these
+entries, adjoining $d$ when $s$ is odd and omitting zeros. We claim
+$\nu$ dominates $\gamma$.
+The blocks of four, internally sorted,
+already concatenate in decreasing order because $b_j-b_{j+1}=4$.
+The bounds at $4j$ control their prefix sums also between successive
+endpoints. Indeed among four decreasing integers of prescribed total
+the balanced tuple minimizes all prefix sums. If the preceding
+endpoint has surplus $e$ and the next block has prescribed total
+$b$, its actual total is at least $\max(0,b-e)$. Balancing this
+smaller total loses at most $e$ in each prefix, since reducing a
+balanced tuple's total by one reduces just one entry by one. The same argument using endpoints $4j+1$
+applies to the sequence with $d$ placed first. When a singleton
+is present the largest sum of $k$ entries either excludes $d$ or
+uses $d$ and the largest $k-1$ entries of the paired blocks.
+The two bounds thus prove the claimed dominance.
+
+By Young's rule $S^\nu$ occurs in $M^\gamma$. Induce in stages,
+grouping the four entries belonging to each pair. Every constituent
+at that stage has at most four rows, so every such constituent occurs
+in the corresponding pair module. The singleton requires only the
+trivial representation. Induction and semisimplicity now give
+$S^\nu$ in the quotient above.
+\end{proof}
+
+\begin{lemma}\label{tableausplit}
+Let $\lambda\vdash N$. Suppose $2\le i\le\lfloor m/2\rfloor$ and there exists a semistandard
+tableau of shape $\lambda'$ and content $\rho_m$ with the following
+properties. Row $i$ contains no entry at most $i$, and the last $i$
+letters $m-i+1,\ldots,m$ occur in strictly increasing row numbers,
+one chosen occurrence of each. Then $S^\lambda$ occurs in both
+eigenspaces of $K$.
+\end{lemma}
+\begin{proof}
+We transfer the orthogonality argument of \cite[(73)]{Nwab}.
+Let $F$ interchange the two factors. Slonim's injection
+\cite[Lemma~4.1 and \S5]{Slonim}
+\[
+ I:M^{\rho_m}\otimes\operatorname{sgn}\longrightarrow W_m
+\]
+takes the column division of $p$ to
+$e_p\otimes\sum_{x\in C_p}x e_q$. The second factor is a nonzero
+$C_p$-fixed vector. The fixed space of $C_p$ in $V$ is a line by
+Young's rule, and contains $Je_p$ since $e_p$ is alternating on
+$C_p$. It follows that $K=F$ on the image of $I$, since
+$K(e_p\otimes Je_p)=Je_p\otimes e_p$ and both operators commute
+with the diagonal group action.
+
+The proof of \cite[Lemma~2.1]{Nie} locates the required copy
+$E\cong S^\lambda$ in the image of $I$, with $E\perp F E$.
+In that proof the first $i$ letters of the tableau supply a type
+with at most $i-1$ rows, and the last $i$ a type with exactly $i$
+rows. Orthogonality follows by branching on the union of the last
+$i$ blocks. The location of $E$ matters here, since the identity
+$K=F$ has been established on the image of $I$. Thus $E\perp K E$,
+and $1+K$ and $1-K$ are both injective on $E$.
+\end{proof}
+
+\begin{lemma}[Splitting individual rows]\label{rowsplit}
+Write $\lambda_i=x_i+y_i$ with $x_i,y_i$ nonnegative integers.
+Let $\nu$ and $\eta$ be the decreasing rearrangements of $(x_i)$
+and $(y_i)$, respectively, omitting zeros. Then $c^\lambda_{\nu,\eta}>0$.
+\end{lemma}
+\begin{proof}
+The vertical Pieri rule gives
+$c^{(1^{\lambda_i})}_{(1^{x_i}),(1^{y_i})}=1$ for each row.
+We may add these triples componentwise. Indeed, to add two
+Littlewood--Richardson tableaux, add their inner shapes and merge
+the entries in corresponding rows in increasing order. The lattice
+word condition is preserved since, in every row $r$, the number of
+$j+1$'s through row $r$ is at most the number of $j$'s through
+row $r-1$. Column strictness is preserved as well. The end column
+of entries at most $j$ in row $r+1$ is at most the end column of
+entries less than $j$ in row $r$, counting inner boxes in both
+lengths. All these inequalities add. This proves the semigroup
+property directly. The three sums of columns are
+$\nu',\eta',\lambda'$, so the result follows by transposing all
+three labels.
+\end{proof}
+
+\section{Two choices of the cut and the Durfee square}
+\label{sec:twocuts}
+
+\begin{proposition}\label{largeall}
+For $m\ge12$, every partition $\lambda$ of $N$ other than a row
+or a column occurs in both eigenspaces of $K$.
+\end{proposition}
+
+\begin{proof}
+Write $d$ for the side of the Durfee square, the largest $i$ with
+$\lambda_i\ge i$. We may transpose the diagram. Choose the orientation
+in which the first $d$ rows have at least as many cells as the first
+$d$ columns. Put
+\[
+ F(r)=\sum_{i=1}^r\lambda_i,\qquad
+ P=F(d),\qquad h=\ell(\lambda).
+\]
+The two regions cover the diagram and overlap in precisely $d^2$
+cells. Consequently
+\begin{equation}\label{durfeemass}
+ P\ge (N+d^2)/2,\qquad P/d\ge\sqrt N,\qquad F(2d)\le P+d^2.
+\end{equation}
+The last bound uses $\lambda_{d+1}\le d$.
+
+If $2\le h\le5$, apply the filling constructed in the proof of
+\cite[Proposition~3.1]{Nie} to $\lambda'$. Its width is $h$ and its
+first four row lengths sum to at most $4h\le 2m-1$. This gives a tableau of shape $\lambda$ with
+the two conditions in Lemma~\ref{tableausplit}, applied to $\lambda'$, and hence both signs
+for $\lambda'$ and for $\lambda$. Assume henceforth that $h\ge6$.
+
+For a cut at $s$, call the pairs $(i,v)$ in Lemma~\ref{multicut}
+the tests for $s$, omitting $i=0$. Thus a test requires the first
+$i$ parts of $\nu$ to sum to at least $v$. We use two ways of
+splitting the rows in Lemma~\ref{rowsplit}.
+
+\medskip\noindent\textit{Leaving an extra row.}
+Choose $t$ with $2t\ge m$. Reserve the last row of $\lambda$
+and one cell in each other row for $\eta$. If
+\begin{equation}\label{reserve}
+ \sum_{i=1}^{\min(r,h-1)}(\lambda_i-1)\ge v
+ \qquad\text{for every test }(r,v)\text{ for }t,
+\end{equation}
+take the first $A_t$ unreserved cells in row order for $\nu$,
+putting all remaining cells in $\eta$. This is possible since the
+last test requires $A_t$ cells. The parts taken for $\nu$ already
+decrease weakly and satisfy all the tests. Rearranging the remainders
+gives $\eta$ of length $h$, greater than the length of $\nu$.
+Thus $\eta\not\subseteq\nu$, and Lemma~\ref{splitcut} applies.
+
+\medskip\noindent\textit{Concentrating the upper part.}
+If \eqref{reserve} fails, we will use a cut $s$ with $A_s\le P$.
+Take the first $A_s$ cells of the whole diagram in row order
+for $\nu$, again sorting the remainders to form $\eta$.
+Now $\ell(\nu)\le d$, and since $F(i)\ge iP/d$ for $i\le d$,
+the tests hold whenever
+\begin{equation}\label{testshort}
+ iP\ge dv\qquad\text{for every test }(i,v)\text{ for }s
+ \text{ with }i\le d .
+\end{equation}
+The cells taken for $\nu$ and the cells in the $d$ longest
+remainders use at most $2d$ original rows. In particular
+$|\nu\cap\eta|\le F(2d)-A_s$. By Lemma~\ref{splitcut}
+it is enough that
+\begin{equation}\label{shortlimit}
+ F(2d)<T_s,\qquad
+ T_s=\begin{cases}
+ 2A_s-s^2 & 2s\le m,\\
+ N & 2s\ge m .
+ \end{cases}
+\end{equation}
+
+\medskip\noindent\textit{Bounds for large staircases.}
+Let $m\ge256$ and choose $t=2\lceil m/4\rceil$. If
+\eqref{reserve} fails at $r=4j$, then $h>r$. Indeed, for
+$6\le h\le r\le m+3$ the number reserved is at most
+\[
+ N/h+h-1\le N/6+m+2\le N_{m-t},
+\]
+where $m-t\ge (m-3)/2$.
+Hence $F(r)<A_{r/2}+r$. Since $F(r)/r\ge P/d$ when $r\le d$
+and $A_{r/2}/r\le m/2$, we have $r>d$.
+The lower bound for $P$ in \eqref{durfeemass} now gives
+\[
+ d^2<2A_{r/2}+2r-N
+     =r^2/4-(m-r)^2/2+(5r-m)/2
+     \le r^2/4+2r.
+\]
+The final inequality uses $(r-m)(1-r+m)\le0$ for integral $r-m$.
+In particular $2d<r+4$. Every row after $r$ has length
+at most $F(r)/r<m/2+1$, so
+\[
+ F(2d)<A_t+m+3+4(m/2+1)
+       \le 3m^2/8+5m+10 .
+\]
+Here we used $t\le(m+3)/2$.
+
+Choose $s=2\lceil 7m/50\rceil$, so
+$0.28m\le s\le0.29m$. Then $A_s\le N/2\le P$
+and \eqref{testshort} follows from $v/i\le m/2<\sqrt N$
+at every test for this even cut. Finally,
+\[
+ T_s=2s(m-s)+s\ge0.4032m^2>3m^2/8+5m+10.
+\]
+Thus \eqref{shortlimit} holds.
+
+\medskip\noindent\textit{The parameter range $12\le m\le255$.}
+Here take $t=\lceil m/2\rceil$ and let $s$ be the largest index
+at most $t$ for which $A_s\le P$. Such an index exists since $P\ge N/2$.
+We give the full integer verification, implemented in \texttt{verify.py}.
+It checks only parameters, without enumerating partitions.
+
+For $6\le h\le 2t$ check
+$\lfloor N/h\rfloor+h-1\le N_{m-t}$.
+Thus any failure of \eqref{reserve} has $r<h$.
+For $1\le d\le\lfloor\sqrt N\rfloor$ and $1\le s\le t$, put
+\[
+ L=\max\{\lceil(N+d^2)/2\rceil,A_s\},\qquad
+ B=\begin{cases}A_{s+1}-1&s<t,\\ N&s=t.\end{cases}
+\]
+We have $L\le P\le B$, so omit empty intervals.
+For each test $(i,v)$ for $s$ with $i\le d$, the check
+$iL\ge dv$ gives \eqref{testshort}.
+For each test $(r,v)$ for $t$ put $u=v+r-1$.
+Failure would require $F(r)\le u$.
+For $r\le d$ the check $rL>du$ rules this out.
+For $r>d$ omit $L+r-d>u$, since each of the
+$r-d$ additional rows contributes at least one cell.
+For every remaining choice the final check is
+\[
+ \min\{B+d^2,\ u+d\max(0,2d-r)\}<T_s .
+\]
+The left side bounds $F(2d)$ from above by \eqref{durfeemass}
+and $\lambda_{r+1}\le d$. These checks all hold, proving
+\eqref{shortlimit} whenever the first construction fails.
+\end{proof}
+
+\section{The first nine levels}\label{sec:smallstrict}
+
+\begin{lemma}\label{smallstrict}
+For $3\le m\le11$, inequality \eqref{strictPP} holds for every
+$\lambda\vdash N_m$ other than $(N_m)$ and $(1^{N_m})$.
+\end{lemma}
+\begin{proof}
+For $s=1,2$ let $C_s(\lambda)$ be the number of
+$\eta\vdash N_{m-s}$ satisfying
+\[
+          \lambda_j\ge\eta_j\ge\lambda_{j+s^2}\qquad(j\ge1).
+\]
+Then $g(\rho_m,\rho_m,\lambda)\ge C_s(\lambda)$.
+Indeed, each column of $\lambda/\eta$ has at most $s^2$ cells.
+Filling each column from the top by consecutive integers starting
+at one gives a semistandard tableau. The skew Schur expansion
+therefore gives some $\nu$ of length at most $s^2$ with
+$c^\lambda_{\eta,\nu}>0$. Slonim's cut
+\cite[Lemmas~1.2, 4.2, 4.3 and (4.1)]{Slonim}
+supplies a copy for every such $\eta$, in distinct summands of the
+induced quotient of $W_m$.
+
+We give the finite test implemented in \texttt{check\_small.py}.
+Starting with value one on the empty diagram, insert the parts $h$
+of $H$ in increasing order by the Murnaghan--Nakayama rule.
+For each current shape $\alpha$ form the increasing list
+$b_j=j-\alpha_j$ through $\ell(\alpha)+h$. Replace one $b_j$ by
+$b_j-h$ if the latter is absent, and reorder. Read the new shape
+as $j-b_j$ from the reordered list, omitting zeros. Add the old
+value multiplied by $(-1)^{j-k}$, where $k$ is the new position
+of the moved entry. This lists every possible addition since
+$h$ boxes create at most $h$ new rows. Discard zeros after each
+step. The final values are $\chi^\lambda(H)$, with sum of squares
+$z_H$ as an independent check.
+
+Transpose if needed so $\lambda_1\ge\ell(\lambda)$.
+Both sides of \eqref{strictPP} are unchanged. Omit the row,
+the already treated $\rho_3$, and the zero character values.
+For each remaining label, enumerate the parts of $\eta$ in their
+intervals in weakly decreasing order with prescribed total.
+Stop at the first $s=1,2$ for which the count exceeds
+$|\chi^\lambda(H)|$. The last two columns count these successes,
+retaining both labels in a width-height tie.
+The first two data columns refer to all labels before omissions.
+\[
+\begin{array}{c|rr|rr}
+m&\#\{\lambda:\chi^\lambda(H)\ne0\}&
+ \max_\lambda|\chi^\lambda(H)|&s=1&s=2\\ \hline
+3 &5&1&1&0\\
+4 &21&1&8&3\\
+5 &45&1&21&3\\
+6 &231&1&116&7\\
+7 &573&2&288&12\\
+8 &3321&2&1708&34\\
+9 &9321&2&4803&52\\
+10&59091&3&30534&175\\
+11&183989&4&94918&320
+\end{array}
+\]
+No label remains. The zero character values and $\rho_3$
+were handled in Section~\ref{sec:sign}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{strict}]
+Lemma~\ref{smallstrict} proves the strict inequality for $3\le m\le11$.
+For $m\ge12$ it follows from Proposition~\ref{largeall} and
+\eqref{splittrace}. The equality cases and the equivalence with the
+three assertions for $A_N$ follow from Section~\ref{sec:sign}.
+\end{proof}
+
+\section{Many irreducibles with universal symmetric square}
+\label{sec:many}
+
+We now fix the degree $n$, which need not be triangular. The construction
+keeps a staircase at the bottom. Above it we place pairs of consecutive
+row lengths. The two rows within a pair move together, so we can vary
+their lengths without losing the four-row support in Slonim's lemma.
+
+\begin{lemma}\label{manyshape}
+For all sufficiently large $n$ there are at least $2^{k/2}$ distinct
+strict partitions $\alpha$ of $n$ of the following form. Write $m$
+for the largest integer with $N_m\le n$. There are integers
+$L=19m/20+O(1)$ and $k=m/10+O(1)$, with $k$ even. In $\rho_L$ add
+$a_i$ cells to each of rows $2i-1,2i$ for $1\le i\le k$, where
+$a_1\ge\cdots\ge a_k>0$. Put $j=L-2k$, $R=N_j$ and $A=n-R$.
+Uniformly over the resulting shapes,
+\[
+ R=9n/16+O(\sqrt n),\qquad
+ A=7n/16+O(\sqrt n),\qquad
+ \alpha_{2i-1}+\alpha_{2i}<4\sqrt n \quad(1\le i\le k).
+\]
+The restrictions $S^\alpha|_{A_n}$ are irreducible and pairwise
+inequivalent.
+\end{lemma}
+\begin{proof}
+Choose $L$ within two of $19m/20$ with $N_L\equiv n\pmod2$,
+possible since the parity pattern has period four. Choose $k$
+to be an even integer nearest $m/10$. Then
+\[
+ q=(n-N_L)/2=39m^2/1600+O(m).
+\]
+Write $q=kb+r$ with $0\le r<k$. Starting from
+\[
+ a_i=b+k+1-2i+\mathbf1_{\{i\le r\}},
+\]
+independently add either $(0,0)$ or $(1,-1)$ to each consecutive
+pair $(a_{2u-1},a_{2u})$, $1\le u\le k/2$. The original gaps of at
+least two make all resulting lists weakly decreasing. Their sum is
+$q$ and the extreme values are
+\[
+ a_1=55m/160+O(1),\qquad a_k=23m/160+O(1).
+\]
+Thus all shifts are positive and the resulting partition is strict.
+The largest pair has size at most
+$2(L+a_1)=207m/80+O(1)<4\sqrt n$ for large $n$.
+The formulas for $A$ and $R$ follow from $j=3m/4+O(1)$.
+
+Distinct choices give different partitions, all of length $L$ and
+width strictly greater than $L$. Hence no two are transposes and
+none is self-conjugate. The restriction rule for $A_n$ proves the
+last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{manymain}]
+Fix a shape $\alpha$ from Lemma~\ref{manyshape}. Write
+$Z=S^\alpha|_{A_n}$, which is irreducible since $\alpha\ne\alpha'$.
+In this proof the two signs refer to the ordinary tensor flip.
+
+For clarity we describe the row cut for this shape. Take the two
+polytabloids of shape $\alpha$ with opposite orders within the rows.
+Their tensor product generates a flip-stable submodule. Split off
+the successive row pairs, leaving the staircase $\rho_j$.
+The proof of Lemma~\ref{multicut} applies since at a cell of row $r$
+the sum of the two column indices is $\alpha_r+1$, strictly
+decreasing with $r$. Thus the sum over any prescribed number of
+top rows is maximized on a unique set of entries. All the projections
+commute with the flip, which becomes the product of the flips on the
+separate pieces. We obtain an induced quotient with bottom factor $W_j$
+and a top factor for each pair $(u_i,u_i-1)$ of $\alpha$,
+where $u_i=L-2i+2+a_i$. Each top factor contains every label of size $2u_i-1$ with at most
+four rows by \cite[Lemma~4.3 and (4.1)]{Slonim}.
+
+Choose a target $S^\lambda$ of $S_n$, orienting the diagram by
+\eqref{durfeemass} with $n$ in place of $N$. Transposed labels
+restrict identically to $A_n$ and each split label supplies both of
+its summands upon restriction. Thus it suffices to obtain both signs
+in this orientation, apart from the three specified exceptions.
+The top pairs have total size $A=n-R<n/2$ and each has size
+less than $4\sqrt n$ for large $n$. Take the first $A$ cells
+in row order for $\nu$ and sort the remainders to form $\eta$.
+Lemma~\ref{rowsplit} gives $c^\lambda_{\nu,\eta}>0$. For
+$1\le b\le k$,
+\[
+ \sum_{r\le 4b}\nu_r
+ \ \ge\ \min\{A,4b\sqrt n\}
+ \ \ge\ \sum_{i=1}^b(2u_i-1),
+\]
+since the first $d$ rows have average at least $\sqrt n$ and
+total at least $n/2$. The dominance argument of
+Lemma~\ref{multicut} applies to these pairs as their sizes
+decrease by at least four. Thus $\nu$ occurs in the induction
+of the top factors, with at least one flip sign.
+
+In the bottom cyclic module $W_j$ both signs occur for every
+label of $R$ except possibly
+\[
+ (R),\quad (R-1,1),\quad (R-2,2),\quad (1^R),\quad (j,1^{R-j}).
+\]
+This is the cyclic assertion in \cite[Proposition~4.2 and
+Lemma~7.1]{Nie}. Our orientation gives
+$\ell(\eta)\le\ell(\lambda)\le d+n-P\le\sqrt n+n/2<R-j$
+for large $n$, excluding the last two labels.
+If $\lambda_1\le R-3$, then $\eta_1\le R-3$ as well.
+Otherwise the upper part takes $A$ cells from the first row
+alone and leaves $\lambda_1-A\ge R-2-A>2$ there.
+If $\eta$ is one of the first three labels in the list,
+this remaining part must therefore be its largest part.
+It follows that $\lambda$ is $(n)$, $(n-1,1)$ or $(n-2,2)$,
+respectively. For all other targets both signs on the bottom
+combine with the chosen top sign to give both signs on the
+whole tensor square.
+
+For the three exceptional targets the same cut still gives
+occurrence, since $W_j$ contains every label. All their copies
+are symmetric by \cite[Theorem~5.2]{BB}. Their transposes
+are absent altogether. Indeed, occurrence of a transposed
+label would give a constituent with first row at least $n-2$
+in $S^\alpha\otimes S^{\alpha'}$. Restriction to $S_{n-2}$
+would give the trivial representation, forcing a common subdiagram
+of size $n-2$ by self-duality and branching.
+Yet $\alpha_1-\alpha'_1=a_1>2$, so no such subdiagram exists.
+This proves the precise supports on $A_n$.
+
+We have $D_n\ge 2^{k/2}$, with $k/2=\sqrt{2n}/20+O(1)$.
+For the other direction, $D_n\le 2p(n)$ by restriction, where
+$p(n)$ is the partition number. For $t>0$, Euler's product gives
+\[
+ \log p(n)\le nt+\sum_{r\ge1}\frac{1}{r(e^{rt}-1)}
+ \le nt+\frac{\pi^2}{6t}.
+\]
+Taking $t=n^{-1/2}$ proves the upper bound.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked that the search for problems give priority to explicit
+conjectures with a record of partial progress, and that a method
+developed for one problem be tested on related questions. This led
+from the two eigenspaces of the tensor flip to the different
+splitting that arises on restriction to $A_N$.
+Astra, an AI assistant from OpenAI, identified Slonim's conjecture,
+developed the argument, compared it with earlier work, implemented
+the finite checks and drafted the paper.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2bp}\setlength{\parsep}{1bp}
+\bibitem{BB}
+C. Bessenrodt and C. Bowman,
+\emph{Splitting Kronecker squares, 2-decomposition numbers,
+Catalan combinatorics, and the Saxl conjecture},
+Algebr. Comb. \textbf{6} (2023), 863--899,
+\href{https://doi.org/10.5802/alco.294}{doi:10.5802/alco.294}.
+
+\bibitem{Lee}
+chlee-0, \emph{Formalization of the Heide--Saxl--Tiep--Zalesski
+conjecture on tensor squares of alternating groups in Lean 4},
+17 October 2026,
+\href{https://github.com/chlee-0/hstz-alternating-groups/tree/4d2bf08feb6582f9ef614132b2c1c0cde49b1cf6}{GitHub, commit 4d2bf08}.
+
+\bibitem{HSTZ}
+G. Heide, J. Saxl, P. H. Tiep and A. E. Zalesski,
+\emph{Conjugacy action, induced representations and the Steinberg
+square for simple groups of Lie type}, Proc. Lond. Math. Soc. (3)
+\textbf{106} (2013), 908--930,
+\href{https://doi.org/10.1112/plms/pds062}{doi:10.1112/plms/pds062}.
+
+\bibitem{Nie}
+Z. Nie, \emph{The refined Saxl conjecture}, version 1.0,
+27 December 2026,
+\href{https://github.com/GhoulRabbit/refined-saxl-conjecture/blob/9d41a4ee4a1da4c86cbe928245535cc86b465393/paper.pdf}{preprint}.
+
+\bibitem{Nwab}
+V. Nwabuisi, \emph{All character-table row sums and almost all
+Kronecker coefficients are in \#P},
+\href{https://hexagonmath.org/pdf/2612.02414v2}{Hexagon 2612.02414v2}
+(2026).
+
+\bibitem{OA}
+OpenAI, \emph{A cyclic polytabloid proof of Saxl's conjecture},
+24 September 2026,
+\href{https://github.com/openai/math/blob/main/preprints/A-Cyclic-Polytabloid-Proof-of-Saxls-Conjecture-September-24-2026/paper.pdf}{preprint}.
+
+\bibitem{PP}
+I. Pak and G. Panova,
+\emph{Bounds on certain classes of Kronecker and $q$-binomial
+coefficients}, J. Combin. Theory Ser. A \textbf{147} (2017), 1--17,
+\href{https://www.math.ucla.edu/~pak/papers/QBC23.pdf}{author's copy}.
+
+\bibitem{PPV}
+I. Pak, G. Panova and E. Vallejo,
+\emph{Kronecker products, characters, partitions, and the tensor
+square conjectures}, Adv. Math. \textbf{288} (2016), 702--731,
+\href{https://arxiv.org/abs/1304.0738v2}{arXiv:1304.0738v2}.
+
+\bibitem{Slonim}
+Z. Slonim, \emph{The Saxl conjecture},
+\href{https://arxiv.org/abs/2612.02906v2}{arXiv:2612.02906v2}
+(2026).
+\end{thebibliography}
+\end{document}
