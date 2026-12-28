@@ -2,7 +2,7 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 27 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
+[Paper](https://ghoulrabbit.github.io/alternating-tensor-squares/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
 
 We prove Slonim’s Conjecture 9.1 on split staircases. In every sufficiently large degree n, exp(Θ(√n)) irreducibles of the alternating group have universal symmetric square and miss exactly three constituents in their exterior square.
 
